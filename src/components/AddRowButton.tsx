@@ -1,6 +1,6 @@
 type AddRowButtonProps = {
-    handleAdd: (id: number) => void;
     index: number;
+    handleAdd: (id: number) => void;
 };
 
 export const AddRowButton = ({ index, handleAdd }: AddRowButtonProps) => {

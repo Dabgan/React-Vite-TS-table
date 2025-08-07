@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import data from './data/data.json';
-import { TableContainer } from './components/TableContainer';
+import { TableContainer } from './components/TableContainer/TableContainer';
 
 function App() {
     const [tableData, setTableData] = useState(data);

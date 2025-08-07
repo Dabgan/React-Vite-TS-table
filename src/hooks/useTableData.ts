@@ -36,17 +36,5 @@ const reducer = (state: TableData[], action: Action) => {
 export const useTableData = (data: TableData[]) => {
     const [state, dispatch] = useReducer(reducer, data);
 
-    const handleAdd = (id: number) => {
-        dispatch({ type: 'ADD', payload: { id } });
-    };
-
-    const handleDelete = (id: number) => {
-        dispatch({ type: 'DELETE', payload: { id } });
-    };
-
-    const handleEdit = (inputValue: string, inputType: InputType, id: number) => {
-        dispatch({ type: 'EDIT', payload: { inputValue, inputType, id } });
-    };
-
-    return { state, handleAdd, handleDelete, handleEdit };
+    return { state, dispatch };
 };

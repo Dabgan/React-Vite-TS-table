@@ -1,40 +1,44 @@
-import type { InputType } from '../hooks/useTableData';
+import type { Action } from '../hooks/useTableData';
 import type { TableData } from '../types/types';
 import { AddRowButton } from './AddRowButton';
 
 type TableRowProps = {
-    row: TableData;
-    handleEdit: (inputValue: string, inputType: InputType, id: number) => void;
-    handleDelete: (id: number) => void;
-    handleAdd: (id: number) => void;
+    dispatch: React.Dispatch<Action>;
     index: number;
+    row: TableData;
 };
 
-export const TableRow = ({ index, row, handleEdit, handleDelete, handleAdd }: TableRowProps) => {
+export const TableRow = ({ dispatch, index, row }: TableRowProps) => {
     const { key, value } = row;
     return (
         <tr>
             <td>
                 <input
                     value={key}
-                    onChange={(e) => {
-                        handleEdit(e.target.value, 'key', index);
+                    onChange={({ target: { value } }) => {
+                        dispatch({
+                            type: 'EDIT',
+                            payload: { inputValue: value, inputType: 'key', id: index },
+                        });
                     }}
                 />
             </td>
             <td>
                 <input
                     value={value}
-                    onChange={(e) => {
-                        handleEdit(e.target.value, 'value', index);
+                    onChange={({ target: { value } }) => {
+                        dispatch({
+                            type: 'EDIT',
+                            payload: { inputValue: value, inputType: 'value', id: index },
+                        });
                     }}
                 />
             </td>
             <td>
-                <AddRowButton handleAdd={handleAdd} index={index} />
+                <AddRowButton handleAdd={() => dispatch({ type: 'ADD', payload: { id: index } })} index={index} />
             </td>
             <td>
-                <button type="button" onClick={() => handleDelete(index)}>
+                <button type="button" onClick={() => dispatch({ type: 'DELETE', payload: { id: index } })}>
                     -
                 </button>
             </td>
