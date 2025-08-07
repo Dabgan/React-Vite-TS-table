@@ -1,8 +1,6 @@
-import { useEffect } from 'react';
 import type { TableData } from '../../types/types';
-import { AddRowButton } from '../AddRowButton';
+import { RowButton } from '../RowButton';
 import { TableRow } from '../TableRow';
-import { useTableData } from '../../hooks/useTableData';
 
 type TableContainerProps = {
     data: TableData[];
@@ -10,26 +8,37 @@ type TableContainerProps = {
 };
 
 export const TableContainer = ({ data, onChange }: TableContainerProps) => {
-    const { state, dispatch } = useTableData(data);
+    const handleAdd = (index: number) => {
+        onChange(data.toSpliced(index + 1, 0, { key: '', value: '' }));
+    };
 
-    // sync state with parent
-    useEffect(() => {
-        onChange(state);
-    }, [state, onChange]);
+    const handleDelete = (index: number) => {
+        onChange(data.toSpliced(index, 1));
+    };
 
-    if (state.length === 0) {
-        return <AddRowButton handleAdd={() => dispatch({ type: 'ADD', payload: { id: 0 } })} index={0} />;
+    const handleEdit = (index: number, patch: Partial<TableData>) => {
+        const newData = { ...data[index], ...patch };
+        onChange(data.toSpliced(index, 1, newData));
+    };
+
+    if (data.length === 0) {
+        return <RowButton handleClick={() => handleAdd(0)}>+</RowButton>;
     }
 
     return (
         <>
-            <table>
-                <tbody>
-                    {state.map((row, index) => {
-                        return <TableRow key={index} index={index} row={row} dispatch={dispatch} />;
-                    })}
-                </tbody>
-            </table>
+            {data.map((row, index) => {
+                return (
+                    <TableRow
+                        key={index}
+                        index={index}
+                        row={row}
+                        handleAdd={handleAdd}
+                        handleDelete={handleDelete}
+                        handleEdit={handleEdit}
+                    />
+                );
+            })}
         </>
     );
 };
