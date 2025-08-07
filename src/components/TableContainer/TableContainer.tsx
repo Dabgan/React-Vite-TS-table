@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import type { TableData } from '../../types/types';
-import { AddRowButton } from '../AddRowButton';
+import { RowButton } from '../RowButton';
 import { TableRow } from '../TableRow';
 import { useTableData } from '../../hooks/useTableData';
 
@@ -18,18 +18,14 @@ export const TableContainer = ({ data, onChange }: TableContainerProps) => {
     }, [state, onChange]);
 
     if (state.length === 0) {
-        return <AddRowButton handleAdd={() => dispatch({ type: 'ADD', payload: { id: 0 } })} index={0} />;
+        return <RowButton handleChange={() => dispatch({ type: 'ADD', payload: { id: 0 } })}>+</RowButton>;
     }
 
     return (
         <>
-            <table>
-                <tbody>
-                    {state.map((row, index) => {
-                        return <TableRow key={index} index={index} row={row} dispatch={dispatch} />;
-                    })}
-                </tbody>
-            </table>
+            {state.map((row, index) => {
+                return <TableRow key={index} index={index} row={row} dispatch={dispatch} />;
+            })}
         </>
     );
 };

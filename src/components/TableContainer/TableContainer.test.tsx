@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
-import { TableContainer } from '../TableContainer';
-import { mockData } from '../../../__tests__/mocks/tableDataMock';
+import { TableContainer } from './TableContainer';
+import { mockData } from '../../__tests__/mocks/tableDataMock';
 
 const mockOnChange = vi.fn();
 

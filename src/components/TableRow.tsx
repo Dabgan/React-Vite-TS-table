@@ -1,6 +1,6 @@
 import type { Action } from '../hooks/useTableData';
 import type { TableData } from '../types/types';
-import { AddRowButton } from './AddRowButton';
+import { RowButton } from './RowButton';
 
 type TableRowProps = {
     dispatch: React.Dispatch<Action>;
@@ -11,37 +11,29 @@ type TableRowProps = {
 export const TableRow = ({ dispatch, index, row }: TableRowProps) => {
     const { key, value } = row;
     return (
-        <tr>
-            <td>
-                <input
-                    value={key}
-                    onChange={({ target: { value } }) => {
-                        dispatch({
-                            type: 'EDIT',
-                            payload: { inputValue: value, inputType: 'key', id: index },
-                        });
-                    }}
-                />
-            </td>
-            <td>
-                <input
-                    value={value}
-                    onChange={({ target: { value } }) => {
-                        dispatch({
-                            type: 'EDIT',
-                            payload: { inputValue: value, inputType: 'value', id: index },
-                        });
-                    }}
-                />
-            </td>
-            <td>
-                <AddRowButton handleAdd={() => dispatch({ type: 'ADD', payload: { id: index } })} index={index} />
-            </td>
-            <td>
-                <button type="button" onClick={() => dispatch({ type: 'DELETE', payload: { id: index } })}>
-                    -
-                </button>
-            </td>
-        </tr>
+        <div role="row">
+            <input
+                value={key}
+                onChange={({ target: { value } }) => {
+                    dispatch({
+                        type: 'EDIT',
+                        payload: { inputValue: value, inputType: 'key', id: index },
+                    });
+                }}
+            />
+
+            <input
+                value={value}
+                onChange={({ target: { value } }) => {
+                    dispatch({
+                        type: 'EDIT',
+                        payload: { inputValue: value, inputType: 'value', id: index },
+                    });
+                }}
+            />
+
+            <RowButton handleChange={() => dispatch({ type: 'ADD', payload: { id: index } })}>+</RowButton>
+            <RowButton handleChange={() => dispatch({ type: 'DELETE', payload: { id: index } })}>-</RowButton>
+        </div>
     );
 };

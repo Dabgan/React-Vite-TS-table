@@ -8,7 +8,7 @@ describe('useTableData', () => {
         expect(result.current.state).toEqual(mockData);
     });
 
-    it('should add a new row', async () => {
+    it('should add a new row, when ADD action is dispatched', () => {
         const { result } = renderHook(() => useTableData(mockData));
 
         act(() => {
@@ -19,7 +19,7 @@ describe('useTableData', () => {
         expect(result.current.state[1]).toEqual({ key: '', value: '' });
     });
 
-    it('should delete a row', () => {
+    it('should delete a row, when DELETE action is dispatched', () => {
         const { result } = renderHook(() => useTableData(mockData));
 
         act(() => {
@@ -30,13 +30,12 @@ describe('useTableData', () => {
         expect(result.current.state[0]).toEqual({ key: 'key2', value: 'value2' });
     });
 
-    it('should edit a row', () => {
+    it('should edit a row, when EDIT action is dispatched', () => {
         const { result } = renderHook(() => useTableData(mockData));
 
         act(() => {
             result.current.dispatch({ type: 'EDIT', payload: { inputValue: 'newKey', inputType: 'key', id: 0 } });
         });
-
         expect(result.current.state[0].key).toBe('newKey');
 
         act(() => {
@@ -44,5 +43,6 @@ describe('useTableData', () => {
         });
 
         expect(result.current.state[0].value).toBe('newValue');
+        expect(result.current.state[0].key).toBe('newKey');
     });
 });

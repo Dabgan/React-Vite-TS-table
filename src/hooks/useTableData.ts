@@ -12,21 +12,15 @@ const reducer = (state: TableData[], action: Action) => {
     const { id } = action.payload;
     switch (action.type) {
         case 'EDIT':
-            return state.map((row, index) => {
-                const { inputType, inputValue } = action.payload;
-                return index === id ? { ...row, [inputType]: inputValue } : row;
-            });
+            return state.toSpliced(id, 1, { ...state[id], [action.payload.inputType]: action.payload.inputValue });
         case 'ADD': {
-            const newRow = {
+            return state.toSpliced(id + 1, 0, {
                 key: '',
                 value: '',
-            };
-            return state.toSpliced(id + 1, 0, newRow);
+            });
         }
         case 'DELETE': {
-            return state.filter((_, index) => {
-                return index !== id;
-            });
+            return state.toSpliced(id, 1);
         }
         default:
             return state;
