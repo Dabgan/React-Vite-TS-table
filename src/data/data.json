@@ -1,0 +1,14 @@
+[
+    {
+        "key": "foo1",
+        "value": "bar1"
+    },
+    {
+        "key": "foo2",
+        "value": "bar2"
+    },
+    {
+        "key": "foo3",
+        "value": "bar3"
+    }
+]
